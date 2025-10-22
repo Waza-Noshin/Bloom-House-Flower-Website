@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BloomHouse — Luxury Flowers</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d94f4f;
+      /* Deep rose */
+      --secondary: #f7b7b7;
+      /* Soft blush */
+      --bg-panel: #fffaf8;
+      /* Creamy background */
+      --text-dark: #333;
+      --text-muted: #555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-panel);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 36px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 3px 20px rgba(0, 0, 0, 0.08);
+      margin-top: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      background: linear-gradient(135deg, var(--secondary), #ffd6d6);
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav a {
+      margin: 0 14px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: linear-gradient(135deg, var(--secondary), #ffd6d6);
+      transition: 0.3s;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ghost {
+      text-decoration: none;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .ghost:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--secondary), #ffd6d6);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: var(--text-dark);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      margin-top: 50px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-panel {
+      flex: 1;
+      min-width: 320px;
+      background: rgba(255, 250, 248, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-panel h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .hero-panel .lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+      object-fit: cover;
+      height: 460px;
+    }
+
+    .features {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    /* CTA WAVE */
+    .cta-wave {
+      background: linear-gradient(135deg, var(--secondary), #ffd6d6);
+      padding: 20px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .cta-wave .btn {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* FEATURED BOUQUETS */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: var(--secondary);
+      border-radius: 3px;
+    }
+
+    .card {
+      min-width: 220px;
+      max-width: 220px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 16px 16px 16px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--secondary);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+
+    /* WHY BLOOMHOUSE */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .grid .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .grid .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    footer {
+      width: 100%;
+      padding: 40px 20px;
+      background: var(--bg-panel);
+      border-top: 1px solid #f2cfcf;
+      color: #5c5c5c;
+      text-align: center;
+      font-size: 15px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #8b2b2b;
+    }
+
+    @media (max-width:768px) {
+      .hero {
+        flex-direction: column;
+      }
+
+      .hero-panel,
+      .hero-image {
+        width: 100%;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .features {
+        justify-content: center;
+      }
+
+      .carousel {
+        overflow-x: scroll;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="container header">
+    <div class="brand">
+      <div class="logo">BH</div>
+      <div>
+        <div style="font-weight:900">BloomHouse</div>
+        <div style="font-size:12px;color:var(--text-muted)">Luxury flowers & gifting</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="actions">
+      <a class="ghost" href="cart.html">Cart • ₹0</a>
+      <button class="btn">Track</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- FULL-WIDTH HERO SECTION -->
+<section class="hero-full" style="
+  width:100%;
+  min-height:720px;
+  background: url('luxury.jpg') center/cover no-repeat;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 20px;
+  margin-top:60px; /* gap after navbar */
+  border-radius:28px; /* curved section border */
+  overflow:hidden;
+">
+  <!-- Overlay for better readability -->
+  <div style="
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,0.6); /* stronger overlay for visibility */
+    z-index:0;
+  "></div>
+
+  <!-- CONTENT -->
+  <div style="
+    position:relative;
+    max-width:1200px;
+    width:100%;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:40px; /* more spacing between elements */
+    z-index:1;
+  ">
+    <!-- Kicker -->
+    <div style="font-size:20px;font-weight:600;letter-spacing:1.2px;color:#ffd6d6;text-shadow:1.5px 1.5px 4px rgba(0,0,0,0.7);">
+      Curated by Master Florists
+    </div>
+
+    <!-- Heading -->
+    <h1 style="font-family:'Playfair Display',serif;font-size:3.7rem;line-height:1.2;text-shadow:2px 2px 8px rgba(0,0,0,0.7);">
+      Gift moments that stay alive<br>
+      Premium Bouquets & Bespoke Gifting
+    </h1>
+
+    <!-- Subheading -->
+    <p style="font-size:1.35rem;line-height:1.8;max-width:850px;text-shadow:1px 1px 6px rgba(0,0,0,0.6);">
+      BloomHouse marries seasonal freshness with elegant presentation.<br>
+      Same-day delivery in select cities.<br>
+      Explore our curated gifts for every occasion.
+    </p>
+
+    <!-- CTA BUTTONS -->
+    <div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+      <a href="shop.html" style="
+        background:linear-gradient(135deg,#f7b7b7,#ffd6d6);
+        color:#fff;
+        padding:16px 40px;
+        font-weight:700;
+        border-radius:30px;
+        text-decoration:none;
+        transition:0.3s;
+      " onmouseover="this.style.transform='scale(1.05)';this.style.background='linear-gradient(135deg,#ffd6d6,#f7b7b7)';" onmouseout="this.style.transform='scale(1)';this.style.background='linear-gradient(135deg,#f7b7b7,#ffd6d6)';">
+        Shop Collection
+      </a>
+      <a href="about.html" style="
+        background:transparent;
+        border:2px solid #ffd6d6;
+        color:#ffd6d6;
+        padding:16px 40px;
+        font-weight:700;
+        border-radius:30px;
+        text-decoration:none;
+        transition:0.3s;
+      " onmouseover="this.style.transform='scale(1.05)';this.style.background='#ffd6d6';this.style.color='#fff';" onmouseout="this.style.transform='scale(1)';this.style.background='transparent';this.style.color='#ffd6d6';">
+        Why BloomHouse
+      </a>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features" style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:40px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#f7b7b7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;">S</div>
+        <div style="text-align:left;">
+          <div style="font-weight:800;">Same-day Delivery</div>
+          <div style="font-size:0.95rem;">Order before 4 PM</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#f7b7b7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;">F</div>
+        <div style="text-align:left;">
+          <div style="font-weight:800;">Freshness Promise</div>
+          <div style="font-size:0.95rem;">Direct from farms</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:#f7b7b7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;">G</div>
+        <div style="text-align:left;">
+          <div style="font-weight:800;">Premium Wrap</div>
+          <div style="font-size:0.95rem;">Gift-ready packaging</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- CTA WAVE SECTION -->
+<section style="
+  width:100%;
+  padding:60px 20px;
+  display:flex;
+  justify-content:center;
+  background:linear-gradient(135deg,#ffe6e6,#fff7f7); /* subtle background for emphasis */
+  border-radius:20px;
+  margin:20px 0 30px 0;
+">
+  <div style="
+    max-width:1000px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+  ">
+    <!-- Text Content -->
+    <div style="flex:1; min-width:280px;">
+      <div style="font-weight:800;font-size:1.5rem;line-height:1.3;color:#d94f4f;">Spring Bloom</div>
+      <div style="color:#555;font-size:1rem;margin-top:6px;">
+        Shop seasonal bouquets crafted with peonies and roses.
+      </div>
+    </div>
+
+    <!-- CTA Button -->
+    <div style="flex-shrink:0;">
+      <a href="shop.html" style="
+        display:inline-block;
+        background:linear-gradient(135deg,#f7b7b7,#ffd6d6);
+        color:#fff;
+        padding:14px 36px;
+        font-weight:700;
+        border-radius:28px;
+        text-decoration:none;
+        transition:0.3s;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.4); /* added for better visibility */
+      " onmouseover="this.style.transform='scale(1.05)'; this.style.background='linear-gradient(135deg,#ffd6d6,#f7b7b7)';"
+         onmouseout="this.style.transform='scale(1)'; this.style.background='linear-gradient(135deg,#f7b7b7,#ffd6d6)';">
+        Shop Our Limited Editions
+      </a>
+    </div>
+  </div>
+</section>
+
+
+   <!-- FEATURED BOUQUETS -->
+<section id="featured" class="section" style="padding:60px 20px;">
+  <h2 style="text-align:center;font-size:2rem;font-weight:800;margin-bottom:12px;">Featured Bouquets</h2>
+  <p style="text-align:center;color:#555;font-size:1rem;margin-bottom:40px;">Handpicked by our lead florists.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;justify-items:center;">
+
+    <!-- CARD 1 -->
+    <article style="
+      width:100%;
+      max-width:280px;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 6px 20px rgba(0,0,0,0.12);
+      background:#fff;
+      text-align:center;
+    ">
+      <img src="card1.png" alt="Classic Red Roses" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Classic Red Roses</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹1,299</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Best seller</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 2 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card2.jpeg" alt="Sunny Day Mix" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Sunny Day Mix</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹899</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Gift idea</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 3 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card3.webp" alt="Elegant Orchids" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Elegant Orchids</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹2,499</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Premium</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 4 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card4.webp" alt="Pastel Romance" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Pastel Romance</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹1,499</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Popular</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 5 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card5.png" alt="Pink Peony Delight" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Pink Peony Delight</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹1,799</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Limited</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 6 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card6.jpeg" alt="Lavender Dreams" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Lavender Dreams</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹1,299</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Popular</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 7 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card7.webp" alt="White Lily Elegance" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">White Lily Elegance</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹1,699</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Premium</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 8 -->
+    <article style="width:100%; max-width:280px; border-radius:20px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.12); background:#fff; text-align:center;">
+      <img src="card8.avif" alt="Golden Tulip Delight" style="width:100%;height:220px;object-fit:cover;">
+      <div style="padding:16px;">
+        <h3 style="margin:8px 0;font-size:1.2rem;color:#333;">Golden Tulip Delight</h3>
+        <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;">
+          <div style="font-weight:700;color:#d94f4f;">₹1,899</div>
+          <div style="background:#f7b7b7;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:700;">Limited</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+    <!-- WHY BLOOMHOUSE -->
+<section id="why" class="section" style="padding:60px 20px; background:linear-gradient(180deg,#fff6f6,#fff);">
+  <h2 style="text-align:center;font-size:2rem;font-weight:800;margin-bottom:50px;color:#d94f4f;">Why choose BloomHouse</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;justify-items:center;">
+
+    <!-- CARD 1 -->
+    <div style="
+      width:100%;
+      max-width:260px;
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      padding:28px 20px;
+      text-align:center;
+      transition:0.3s;
+    " onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+      <img src="https://img.icons8.com/ios-filled/50/ff4f4f/farm.png" alt="Farm" style="width:40px;margin-bottom:12px;">
+      <div style="font-weight:800;font-size:1.1rem;margin-bottom:8px;color:#333;">Farm-first sourcing</div>
+      <div style="color:#555;font-size:0.95rem;">We partner with trusted growers</div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div style="
+      width:100%;
+      max-width:260px;
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      padding:28px 20px;
+      text-align:center;
+      transition:0.3s;
+    " onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+      <img src="https://img.icons8.com/color/48/000000/flower.png" 
+     alt="Artisan" 
+     style="width:40px;margin-bottom:12px; filter: invert(19%) sepia(90%) saturate(7457%) hue-rotate(351deg) brightness(102%) contrast(101%);">
+
+      <div style="font-weight:800;font-size:1.1rem;margin-bottom:8px;color:#333;">Artisan arrangements</div>
+      <div style="color:#555;font-size:0.95rem;">Handcrafted by master florists</div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div style="
+      width:100%;
+      max-width:260px;
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      padding:28px 20px;
+      text-align:center;
+      transition:0.3s;
+    " onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+      <img src="https://img.icons8.com/ios-filled/50/ff4f4f/gift.png" alt="Packaging" style="width:40px;margin-bottom:12px;">
+      <div style="font-weight:800;font-size:1.1rem;margin-bottom:8px;color:#333;">Premium packaging</div>
+      <div style="color:#555;font-size:0.95rem;">Gift-ready presentation</div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div style="
+      width:100%;
+      max-width:260px;
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      padding:28px 20px;
+      text-align:center;
+      transition:0.3s;
+    " onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+      <img src="https://img.icons8.com/ios-filled/50/ff4f4f/delivery.png" alt="Delivery" style="width:40px;margin-bottom:12px;">
+      <div style="font-weight:800;font-size:1.1rem;margin-bottom:8px;color:#333;">Reliable delivery</div>
+      <div style="color:#555;font-size:0.95rem;">Slots & same-day options</div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- FOOTER -->
+  <footer class="container footer">
+    <div>
+      <div style="font-weight:900">BloomHouse</div>
+      <div class="muted" style="font-size:13px">© BloomHouse — handcrafted bouquets</div>
+    </div>
+    <div>
+      <a href="https://www.instagram.com/accounts/login/" target="_blank">Instagram</a> •
+      <a href="https://www.facebook.com/login/" target="_blank">Facebook</a> •
+      <a href="https://twitter.com/login/" target="_blank">Twitter</a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

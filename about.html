@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — BloomHouse</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      color: #2e2e2e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 36px;
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 3px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      background: linear-gradient(135deg, #f7b7b7, #ffd6d6);
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav a {
+      margin: 0 14px;
+      text-decoration: none;
+      color: #3a3a3a;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: linear-gradient(135deg, #f7b7b7, #ffd6d6);
+      transition: 0.3s;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ghost {
+      text-decoration: none;
+      color: #d94f4f;
+      border: 2px solid #d94f4f;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .ghost:hover {
+      background: #d94f4f;
+      color: white;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f7b7b7, #ffd6d6);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #5a2a2a;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    main {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 80px 60px;
+      border-radius: 28px;
+      margin: 70px auto 0;
+      /* gap added between navbar and about box */
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+      line-height: 1.7;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #d94f4f;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #333;
+      text-align: center;
+      margin: 50px 0 24px;
+    }
+
+    p.muted {
+      color: #444;
+      font-size: 1.05rem;
+      text-align: center;
+      margin: 0 auto 40px;
+      max-width: 800px;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 40px auto;
+    }
+
+    .step {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      width: 260px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .step:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: linear-gradient(135deg, #fff, #ffe4e1);
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    footer {
+      width: 100%;
+      padding: 40px 20px;
+      background: #fffaf8;
+      border-top: 1px solid #f2cfcf;
+      color: #5c5c5c;
+      text-align: center;
+      margin-top: 60px;
+      font-size: 15px;
+    }
+
+    footer a {
+      color: #d94f4f;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #8b2b2b;
+    }
+
+    @media (max-width: 768px) {
+
+      header,
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      main {
+        padding: 40px 20px;
+        margin: 40px auto 0;
+      }
+
+      .timeline {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="container header">
+    <div class="brand">
+      <div class="logo">BH</div>
+      <div>
+        <div style="font-weight:900;font-size:20px;">BloomHouse</div>
+        <div class="muted" style="font-size:13px;">About Us</div>
+      </div>
+    </div>
+    <nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a
+        href="contact.html">Contact</a></nav>
+    <div class="actions"><a class="ghost" href="cart.html">Cart • ₹0</a><button class="btn">Track</button></div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Our Story</h2>
+      <p class="muted">At BloomHouse, we see flowers as poetry in color. Founded with passion, we create experiences
+        that celebrate love, elegance, and emotion, one bouquet at a time.</p>
+
+      <div class="timeline">
+        <div class="step">
+          <div style="font-weight:800;font-size:20px;">2015</div>
+          <div class="muted">Founded, from a small flower stand to an artisan studio</div>
+        </div>
+        <div class="step">
+          <div style="font-weight:800;font-size:20px;">2018</div>
+          <div class="muted">Expanded to multiple cities</div>
+        </div>
+        <div class="step">
+          <div style="font-weight:800;font-size:20px;">2022</div>
+          <div class="muted">Introduced corporate gifting</div>
+        </div>
+      </div>
+
+      <h3>Meet the Team</h3>
+      <div class="team">
+        <div class="card">
+          <div style="font-weight:700;font-size:18px;">Anya : Head Florist</div>
+          <div class="muted">Design Lead</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;font-size:18px;">Rohit : Operations</div>
+          <div class="muted">Supply Chain Manager</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700;font-size:18px;">Sana : Customer Care</div>
+          <div class="muted">Client Relations</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="font-weight:900; font-size:18px;">BloomHouse</div>
+    <div style="margin:8px 0;">© BloomHouse — All Rights Reserved</div>
+    <div>
+      <a href="https://www.instagram.com/accounts/login/" target="_blank">Instagram</a> •
+      <a href="https://www.facebook.com/login/" target="_blank">Facebook</a> •
+      <a href="https://twitter.com/login/" target="_blank">Twitter</a>
+    </div>
+  </footer>
+</body>
+
+</html>

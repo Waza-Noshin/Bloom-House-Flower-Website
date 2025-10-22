@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classic Red Roses — BloomHouse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="container header"><div class="brand"><div class="logo">BH</div><div><div style="font-weight:900">BloomHouse</div><div class="muted">Product</div></div></div><nav class="nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><div class="actions"><a class="ghost" href="cart.html">Cart • ₹0</a><button class="btn">Track</button></div></header>
+
+  <main class="container">
+    <section class="section product-layout">
+      <div>
+        <!-- CSS-only image gallery (click thumbs to swap using :target fallback) -->
+        <div class="gallery-wrap">
+          <div class="gallery-main" id="img-1"><img src="https://images.unsplash.com/photo-1526481280698-9e0b6f9e1b3b?q=80&w=1400&auto=format&fit=crop" alt="Classic Red Roses"></div>
+          <div class="gallery-thumbs" role="tablist">
+            <a class="thumb" href="#img-1"><img src="https://images.unsplash.com/photo-1526481280698-9e0b6f9e1b3b?q=80&w=500&auto=format&fit=crop" alt="thumb1"></a>
+            <a class="thumb" href="#img-2"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=500&auto=format&fit=crop" alt="thumb2"></a>
+            <a class="thumb" href="#img-3"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=500&auto=format&fit=crop" alt="thumb3"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <h1>Classic Red Roses — 12 stems</h1>
+        <div class="muted">A timeless bouquet of premium long-stemmed red roses, lush greens and premium wrap.</div>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+          <div style="font-weight:800;font-size:22px;color:var(--accent)">₹1,299</div>
+          <div class="old">₹1,599</div>
+        </div>
+
+        <div class="qty" style="margin-top:16px">
+          <div style="font-weight:700">Quantity</div>
+          <div class="quantity" style="margin-left:8px">
+            <button aria-label="decrease">-</button>
+            <div style="padding:8px 12px">1</div>
+            <button aria-label="increase">+</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px">
+          <button class="btn pop">Add to cart</button>
+          <a class="ghost" href="cart.html">View cart</a>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3 style="margin-bottom:6px">Details</h3>
+          <ul class="muted">
+            <li>12 premium red roses</li>
+            <li>Delivery options: standard / same-day</li>
+            <li>Freshness guarantee & replacement within 48 hours</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer"><div><div style="font-weight:900">BloomHouse</div><div class="muted" style="font-size:13px">© BloomHouse</div></div><div class="muted">Instagram • Facebook • Twitter</div></footer>
+</body>
+</html>
